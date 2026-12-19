@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knapsack Campus — pack your degree, week by week</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎒 Knapsack Campus</h1>
+  <p>Every semester is a knapsack problem. Enter your real costs, and the
+  GradBuddy optimizer works out how much to borrow, from where, and what it
+  costs after graduation — then we pack your weekly budget and study hours.</p>
+  <p class="meta">Cosmo Hacks 2026 · College/University division · Built with the
+  <a href="https://plan.gradbuddy.io/openapi.yaml">GradBuddy Plan API</a></p>
+</header>
+
+<main>
+<section aria-labelledby="plan-h">
+  <h2 id="plan-h">1. Your degree plan (per year, ₦)</h2>
+  <form id="plan-form">
+    <label>School fees <input name="fees" type="number" min="0" value="180000" required></label>
+    <label>Accommodation <input name="accommodation" type="number" min="0" value="120000" required></label>
+    <label>Feeding <input name="feeding" type="number" min="0" value="360000" required></label>
+    <label>Transport <input name="transport" type="number" min="0" value="90000" required></label>
+    <label>Data &amp; airtime <input name="data" type="number" min="0" value="60000" required></label>
+    <label>Materials <input name="materials" type="number" min="0" value="50000" required></label>
+    <label>Family contribution <input name="familyContribution" type="number" min="0" value="300000"></label>
+    <label>Your side income <input name="sideIncome" type="number" min="0" value="120000"></label>
+    <label>Bursary / scholarship <input name="bursary" type="number" min="0" value="50000"></label>
+    <label>Expected first-year salary after graduation <input name="startingIncome" type="number" min="1" value="1800000" required></label>
+    <label>Years left in school <input name="years" type="number" min="1" max="6" value="4" required></label>
+    <label class="check"><input name="nelfund" type="checkbox" checked> NELFUND loan available (interest-free, modelled)</label>
+    <label class="check"><input name="cooperative" type="checkbox"> Cooperative loan available</label>
+    <label>Cooperative rate (%/year) <input name="coopRate" type="number" min="0" max="100" step="0.5" value="10"></label>
+    <button type="submit">Pack my degree 🎒</button>
+  </form>
+  <div id="plan-result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="week-h">
+  <h2 id="week-h">2. This week's knapsack</h2>
+  <label>Money available this week (₦) <input id="weekly-total" type="number" min="0" value="20000"></label>
+  <button id="weekly-btn" type="button">Split my week</button>
+  <div id="weekly-result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="study-h">
+  <h2 id="study-h">3. Study hours</h2>
+  <label>Hours you can study this week <input id="study-total" type="number" min="0" value="20"></label>
+  <div id="course-rows"></div>
+  <button id="study-btn" type="button">Allocate hours</button>
+  <div id="study-result" aria-live="polite"></div>
+</section>
+</main>
+
+<footer>
+  <p>Estimates only — confirm loan terms with your school and lender before
+  borrowing. AI assistance (Muse) was used in building this project, as
+  disclosed for Cosmo Hacks 2026.</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

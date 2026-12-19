@@ -1,0 +1,1 @@
+{"description":"Knapsack Campus — degree-finance optimizer for Nigerian students, powered by the GradBuddy Plan API. Cosmo Hacks 2026, College/University division.","engines":{"node":">=18"},"name":"knapsack-campus","private":true,"scripts":{"start":"node server/proxy.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
